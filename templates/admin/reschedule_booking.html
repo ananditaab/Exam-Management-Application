@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Reschedule Booking{% endblock %}
+
+{% block content %}
+<h2>Reschedule Booking</h2>
+
+<p>
+    Student: {{ booking["student_name"] }}<br>
+    Examination: {{ booking["examination_name"] }}
+</p>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">New Slot</label>
+
+        <select name="new_slot_id" class="form-select" required>
+            <option value="">Select slot</option>
+
+            {% for slot in available_slots %}
+                <option value="{{ slot['id'] }}">
+                    {{ slot['slot_date'] }}
+                    {{ slot['start_time'] }} - {{ slot['end_time'] }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Reschedule</button>
+</form>
+{% endblock %}

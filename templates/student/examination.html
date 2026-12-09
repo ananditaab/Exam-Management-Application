@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Available Examinations{% endblock %}
+
+{% block content %}
+<h2>Available Examinations</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Examination</th>
+            <th>Course</th>
+            <th>Examiner</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Available</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for examination in examinations %}
+            <tr>
+                <td>{{ examination["name"] }}</td>
+                <td>{{ examination["course_name"] }}</td>
+                <td>{{ examination["examiner_name"] }}</td>
+                <td>{{ examination["slot_date"] }}</td>
+                <td>{{ examination["start_time"] }} - {{ examination["end_time"] }}</td>
+
+                <td>
+                    {{ examination["maximum_capacity"] - examination["booked_seats"] }}
+                </td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('student.bookexamination', slot_id=examination['slot_id']) }}">
+                        <button class="btn btn-sm btn-success">Book</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

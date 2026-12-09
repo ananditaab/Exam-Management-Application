@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Manage Examinations
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Manage Examinations</h2>
+            <p class="text-muted mb-0">
+                Create, update, and manage examinations, assigned examiners, and scheduling dates.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Create New Examination</h5>
+        </div>
+
+        <div class="card-body">
+            <form method="POST"
+                  action="{{ url_for('admin.create_examination') }}">
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Course
+                        </label>
+
+                        <select name="course_id"
+                                class="form-select"
+                                required>
+                            <option value="">
+                                Select course
+                            </option>
+
+                            {% for course in courses %}
+                                <option value="{{ course['id'] }}">
+                                    {{ course['course_name'] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Assigned Examiner
+                        </label>
+
+                        <select name="examiner_id"
+                                class="form-select"
+                                required>
+                            <option value="">
+                                Select examiner
+                            </option>
+
+                            {% for examiner in examiners %}
+                                <option value="{{ examiner['id'] }}">
+                                    {{ examiner['name'] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <div class="form-text">
+                            Only approved examiners can create examination slots.
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Examination Name
+                        </label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter examination name"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Examination Type
+                        </label>
+
+                        <select name="exam_type"
+                                class="form-select"
+                                required>
+                            <option value="theory">
+                                Theory
+                            </option>
+
+                            <option value="practical">
+                                Practical
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Duration (Minutes)
+                        </label>
+
+                        <input type="number"
+                               name="duration_minutes"
+                               min="1"
+                               class="form-control"
+                               placeholder="e.g. 60"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Maximum Marks
+                        </label>
+
+                        <input type="number"
+                               name="maximum_marks"
+                               min="1"
+                               class="form-control"
+                               placeholder="e.g. 100"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Status
+                        </label>
+
+                        <select name="status" class="form-select">
+                            <option value="draft">
+                                Draft
+                            </option>
+
+                            <option value="active">
+                                Active
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <hr class="my-4">
+
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-calendar-event me-2 text-primary"></i>
+                            <h6 class="mb-0 text-primary">
+                                Examination Scheduling Dates
+                            </h6>
+                        </div>
+
+                        <div class="alert alert-light border">
+                            <strong>Slot creation dates</strong>
+                            control when the assigned examiner can create examination slots.
+
+                            <br>
+
+                            <strong>Booking dates</strong>
+                            control when students can book available examination slots.
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Slot Creation Start Date
+                        </label>
+
+                        <input type="date"
+                               name="slot_creation_start"
+                               class="form-control"
+                               required>
+
+                        <div class="form-text">
+                            Examiner can start creating slots from this date.
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Slot Creation End Date
+                        </label>
+
+                        <input type="date"
+                               name="slot_creation_end"
+                               class="form-control"
+                               required>
+
+                        <div class="form-text">
+                            Examiner cannot create new slots after this date.
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Booking Start Date
+                        </label>
+
+                        <input type="date"
+                               name="booking_start"
+                               class="form-control"
+                               required>
+
+                        <div class="form-text">
+                            Students can start booking slots from this date.
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Booking End Date
+                        </label>
+
+                        <input type="date"
+                               name="booking_end"
+                               class="form-control"
+                               required>
+
+                        <div class="form-text">
+                            Students cannot book slots after this date.
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">
+                            Examination Description
+                        </label>
+
+                        <textarea name="description"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Enter examination instructions or description"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit"
+                                class="btn btn-success px-4">
+                            Create Examination
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                All Examinations
+            </h5>
+        </div>
+
+        <div class="card-body">
+            {% if examinations %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Examination</th>
+                                <th>Course</th>
+                                <th>Examiner</th>
+                                <th>Slot Creation Period</th>
+                                <th>Student Booking Period</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for examination in examinations %}
+                                <tr>
+                                    <td>{{ examination["id"] }}</td>
+
+                                    <td>
+                                        <strong>{{ examination["name"] }}</strong>
+                                    </td>
+
+                                    <td>{{ examination["course_name"] }}</td>
+
+                                    <td>
+                                        {{ examination["examiner_name"] or "Not assigned" }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-info text-dark mb-1">
+                                            Slot Creation
+                                        </span>
+
+                                        <div class="small">
+                                            {{ examination["slot_creation_start"] }}
+                                            to
+                                            {{ examination["slot_creation_end"] }}
+                                        </div>
+
+                                        <div class="text-muted small">
+                                            Examiner can create slots during this period.
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-warning text-dark mb-1">
+                                            Student Booking
+                                        </span>
+
+                                        <div class="small">
+                                            {{ examination["booking_start"] }}
+                                            to
+                                            {{ examination["booking_end"] }}
+                                        </div>
+
+                                        <div class="text-muted small">
+                                            Students can book slots during this period.
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        {% if examination["status"] == "active" %}
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+
+                                        {% elif examination["status"] == "draft" %}
+                                            <span class="badge bg-secondary">
+                                                Draft
+                                            </span>
+
+                                        {% else %}
+                                            <span class="badge bg-dark">
+                                                {{ examination["status"] }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="text-center">
+                                        <form method="POST"
+                                              action="{{ url_for(
+                                                  'admin.delete_examination',
+                                                  examination_id=examination['id']
+                                              ) }}"
+                                              onsubmit="return confirm('Are you sure you want to delete this examination?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+                <div class="alert alert-info mb-0">
+                    No examinations have been created yet.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

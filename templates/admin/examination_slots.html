@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Examination Slots{% endblock %}
+
+{% block content %}
+<h2>Examination Slots</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Examination</th>
+            <th>Examiner</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Capacity</th>
+            <th>Booked</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for slot in slots %}
+            <tr>
+                <td>{{ slot["id"] }}</td>
+                <td>{{ slot["examination_name"] }}</td>
+                <td>{{ slot["examiner_name"] or "Not assigned" }}</td>
+                <td>{{ slot["slot_date"] }}</td>
+                <td>{{ slot["start_time"] }} - {{ slot["end_time"] }}</td>
+                <td>{{ slot["maximum_capacity"] }}</td>
+                <td>{{ slot["booked_seats"] }}</td>
+                <td>{{ slot["status"] }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

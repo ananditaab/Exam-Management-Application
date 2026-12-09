@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">Quick Actions</h5>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.courses') }}"
+                   class="btn btn-primary w-100 py-3">
+                    <i class="bi bi-book me-2"></i>
+                    Course Management
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.examinations') }}"
+                   class="btn btn-outline-primary w-100 py-3">
+                    <i class="bi bi-journal-text me-2"></i>
+                    Examination Management
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.rubrics') }}"
+                   class="btn btn-outline-primary w-100 py-3">
+                    <i class="bi bi-list-check me-2"></i>
+                    Rubric Management
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.examiners') }}"
+                   class="btn btn-outline-primary w-100 py-3">
+                    <i class="bi bi-person-badge me-2"></i>
+                    Examiner Approvals
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.students') }}"
+                   class="btn btn-outline-primary w-100 py-3">
+                    <i class="bi bi-people me-2"></i>
+                    Student Management
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.examination_slots') }}"
+                   class="btn btn-outline-primary w-100 py-3">
+                    <i class="bi bi-calendar-event me-2"></i>
+                    Examination Slots
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{{ url_for('admin.examination_bookings') }}"
+                   class="btn btn-outline-primary w-100 py-3">
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Examination Bookings
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<h2>Courses</h2>
+
+<form method="POST" action="{{ url_for('admin.create_course') }}" class="card p-3 my-3">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <input type="text" name="course_code" class="form-control" placeholder="Course code" required>
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="course_name" class="form-control" placeholder="Course name" required>
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="description" class="form-control" placeholder="Description">
+        </div>
+
+        <div class="col-md-2">
+            <select name="status" class="form-select">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <button class="btn btn-success w-100">Add</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for course in courses %}
+            <tr>
+                <td>{{ course["id"] }}</td>
+                <td>{{ course["course_code"] }}</td>
+                <td>{{ course["course_name"] }}</td>
+                <td>{{ course["status"] }}</td>
+
+                <td>
+                    <form method="POST" action="{{ url_for('admin.delete_course', course_id=course['id']) }}">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

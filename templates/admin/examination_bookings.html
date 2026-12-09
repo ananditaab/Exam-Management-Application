@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Bookings{% endblock %}
+
+{% block content %}
+<h2>Examination Bookings</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Examination</th>
+            <th>Examiner</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>{{ booking["id"] }}</td>
+                <td>{{ booking["student_name"] }}</td>
+                <td>{{ booking["examination_name"] }}</td>
+                <td>{{ booking["examiner_name"] or "Not assigned" }}</td>
+                <td>{{ booking["slot_date"] }}</td>
+                <td>{{ booking["status"] }}</td>
+
+                <td>
+                    <a href="{{ url_for('admin.reschedule_booking', booking_id=booking['id']) }}"
+                       class="btn btn-sm btn-primary">
+                        Reschedule
+                    </a>
+
+                    <a href="{{ url_for('admin.change_booking_examiner', booking_id=booking['id']) }}"
+                       class="btn btn-sm btn-warning">
+                        Change Examiner
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

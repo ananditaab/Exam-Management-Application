@@ -1,0 +1,66 @@
+.hero-section {
+    background-color: #fbfaf6;
+}
+
+.cta-section {
+    background: linear-gradient(
+        135deg,
+        #0b5d57,
+        #0f766e
+    );
+}
+
+.feature-list li {
+    padding-left: 1.35rem;
+    position: relative;
+    color: #5f6668;
+}
+
+.feature-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .48rem;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background-color: #0f766e;
+}
+
+.page-heading h2 {
+    margin-bottom: .25rem;
+}
+
+.stat-card .card-body {
+    padding: 1.15rem 1.25rem;
+}
+
+.stat-card h2 {
+    font-size: 2rem;
+    color: #0b5d57;
+}
+
+.auth-card {
+    border-top: 4px solid #0f766e;
+}
+
+.result-summary {
+    background-color: #fbfaf6;
+    border: 1px solid #e2e0d8;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.overall-feedback {
+    background-color: #f2f8f7;
+    border-left: 4px solid #0f766e;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.evaluation-criterion {
+    background-color: #fbfaf6;
+    border: 1px solid #e2e0d8;
+    border-radius: 12px;
+    padding: 1.15rem;
+}

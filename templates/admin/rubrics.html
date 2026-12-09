@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Rubrics{% endblock %}
+
+{% block content %}
+<h2>Rubric Criteria</h2>
+
+<form method="POST" action="{{ url_for('admin.create_rubric') }}" class="card p-3 my-3">
+    <div class="row g-2">
+        <div class="col-md-3">
+            <select name="examination_id" class="form-select" required>
+                <option value="">Select examination</option>
+                {% for examination in examinations %}
+                    <option value="{{ examination['id'] }}">{{ examination['name'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="criterion_name" class="form-control" placeholder="Criterion name" required>
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" name="maximum_marks" class="form-control" placeholder="Max marks" required>
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" step="0.01" name="weightage" class="form-control" placeholder="Weightage">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-success w-100">Add</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Examination</th>
+            <th>Criterion</th>
+            <th>Maximum Marks</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for criterion in criteria %}
+            <tr>
+                <td>{{ criterion["id"] }}</td>
+                <td>{{ criterion["examination_name"] }}</td>
+                <td>{{ criterion["criterion_name"] }}</td>
+                <td>{{ criterion["maximum_marks"] }}</td>
+
+                <td>
+                    <form method="POST" action="{{ url_for('admin.delete_rubric', criterion_id=criterion['id']) }}">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

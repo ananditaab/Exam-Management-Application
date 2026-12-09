@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking History{% endblock %}
+
+{% block content %}
+<h2>My Examination Bookings</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Examination</th>
+            <th>Course</th>
+            <th>Date</th>
+            <th>Examiner</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>{{ booking["examination_name"] }}</td>
+                <td>{{ booking["course_name"] }}</td>
+                <td>{{ booking["slot_date"] }}</td>
+                <td>{{ booking["examiner_name"] }}</td>
+                <td>{{ booking["status"] }}</td>
+
+                <td>
+                    {% if booking["status"] in ("booked", "rescheduled") %}
+                        <form method="POST"
+                              action="{{ url_for('student.cancelbooking', booking_id=booking['id']) }}">
+                            <button class="btn btn-sm btn-danger">Cancel</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

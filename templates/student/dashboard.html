@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2>Student Dashboard</h2>
+
+<div class="row g-3 my-4">
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6>Upcoming Examinations</h6><h2>{{ stats.upcoming_examinations }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6>Active Bookings</h6><h2>{{ stats.active_bookings }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6>Completed Examinations</h6><h2>{{ stats.completed_examinations }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6>Published Results</h6><h2>{{ stats.results_published }}</h2>
+        </div></div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('student.examination') }}" class="btn btn-primary">Browse Examinations</a>
+    <a href="{{ url_for('student.examinationhistory') }}" class="btn btn-outline-primary">History</a>
+    <a href="{{ url_for('student.resultsfeedback') }}" class="btn btn-outline-success">Results</a>
+</div>
+{% endblock %}

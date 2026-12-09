@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Evaluation{% endblock %}
+
+{% block content %}
+<h2>Student Evaluation</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Examination</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>{{ booking["student_name"] }}</td>
+                <td>{{ booking["examination_name"] }}</td>
+                <td>{{ booking["slot_date"] }}</td>
+
+                <td>
+                    {% if booking["evaluation_id"] %}
+                        {{ booking["evaluation_status"] }}
+                    {% else %}
+                        Pending
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ url_for('examiner.studentevaluationdetail', booking_id=booking['booking_id']) }}"
+                       class="btn btn-sm btn-primary">
+                        Evaluate
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

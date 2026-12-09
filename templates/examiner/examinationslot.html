@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}My Slots{% endblock %}
+
+{% block content %}
+<h2>My Examination Slots</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Examination</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Capacity</th>
+            <th>Booked</th>
+            <th>Available</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for slot in slots %}
+            <tr>
+                <td>{{ slot["id"] }}</td>
+                <td>{{ slot["examination_name"] }}</td>
+                <td>{{ slot["slot_date"] }}</td>
+                <td>{{ slot["start_time"] }} - {{ slot["end_time"] }}</td>
+                <td>{{ slot["maximum_capacity"] }}</td>
+                <td>{{ slot["booked_seats"] }}</td>
+                <td>{{ slot["available_seats"] }}</td>
+                <td>{{ slot["status"] }}</td>
+
+                <td>
+                    <form method="POST" action="{{ url_for('examiner.deleteslot', slot_id=slot['id']) }}">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

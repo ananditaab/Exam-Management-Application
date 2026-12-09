@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Examinations
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">My Examinations</h2>
+
+    {% if examinations %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Examination</th>
+                        <th>Course</th>
+                        <th>Type</th>
+                        <th>Duration</th>
+                        <th>Maximum Marks</th>
+                        <th>Slot Creation Window</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for examination in examinations %}
+                        <tr>
+                            <td>{{ examination["id"] }}</td>
+                            <td>{{ examination["name"] }}</td>
+                            <td>{{ examination["course_name"] }}</td>
+                            <td>{{ examination["exam_type"] }}</td>
+                            <td>{{ examination["duration_minutes"] }} minutes</td>
+                            <td>{{ examination["maximum_marks"] }}</td>
+
+                            <td>
+                                {{ examination["slot_creation_start"] }}
+                                to
+                                {{ examination["slot_creation_end"] }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ examination["status"] }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for(
+                                    'examiner.createslot',
+                                    examination_id=examination['id']
+                                ) }}"
+                                   class="btn btn-sm btn-primary">
+                                    Create Slot
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+        <div class="alert alert-info">
+            No examinations have been assigned to you yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

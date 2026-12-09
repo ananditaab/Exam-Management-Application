@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Results and Feedback{% endblock %}
+
+{% block content %}
+<h2>Results and Feedback</h2>
+
+{% for result in results %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>{{ result["examination_name"] }}</h5>
+            <small>{{ result["course_name"] }}</small>
+        </div>
+
+        <div class="card-body">
+            <p>
+                Marks: {{ result["total_marks"] }} / {{ result["maximum_marks"] }}
+            </p>
+
+            <p>{{ result["feedback"] or "No overall feedback." }}</p>
+
+            <h6>Criterion-wise Marks</h6>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Criterion</th>
+                        <th>Maximum</th>
+                        <th>Awarded</th>
+                        <th>Feedback</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for criterion in result["criteria"] %}
+                        <tr>
+                            <td>{{ criterion["name"] }}</td>
+                            <td>{{ criterion["maximum_marks"] }}</td>
+                            <td>{{ criterion["awarded_marks"] }}</td>
+                            <td>{{ criterion["feedback"] or "-" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <p>No published results yet.</p>
+{% endfor %}
+{% endblock %}

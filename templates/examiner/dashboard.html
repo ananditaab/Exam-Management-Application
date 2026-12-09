@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Examiner Dashboard{% endblock %}
+
+{% block content %}
+<h2>Examiner Dashboard</h2>
+
+<div class="row g-3 my-4">
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h6>Assigned Examinations</h6><h2>{{ stats.assigned_examinations }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h6>Created Slots</h6><h2>{{ stats.created_slots }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h6>Booked Students</h6><h2>{{ stats.booked_students }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h6>Pending Evaluations</h6><h2>{{ stats.pending_evaluations }}</h2>
+        </div></div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h6>Completed Evaluations</h6><h2>{{ stats.completed_evaluations }}</h2>
+        </div></div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('examiner.examinations') }}" class="btn btn-primary">My Examinations</a>
+    <a href="{{ url_for('examiner.examinationslots') }}" class="btn btn-primary">My Slots</a>
+    <a href="{{ url_for('examiner.studentevaluation') }}" class="btn btn-primary">Evaluate Students</a>
+</div>
+{% endblock %}

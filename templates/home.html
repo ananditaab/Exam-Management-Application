@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1>Examination Management Portal</h1>
+    <h2>Welcome! A single platform for all your needs.</h2>
+    <p class="lead">Manage courses, examinations, bookings, and results.</p>
+
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Login</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg">Register</a>
+</div>
+{% endblock %}

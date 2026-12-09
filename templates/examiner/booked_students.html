@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Booked Students | ExamPortal{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Booked Students</h2>
+        <p class="text-muted">
+            View students booked for your examination slots.
+        </p>
+    </div>
+
+    {% if bookings %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                Students — {{ examination_name }}
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Slot Date</th>
+                            <th>Time</th>
+                            <th>Booking Status</th>
+                            <th>Evaluation Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+
+                            <td>{{ booking.id }}</td>
+
+                            <td>
+                                <div class="fw-semibold">
+                                    {{ booking.student_name }}
+                                </div>
+
+                                <small class="text-muted">
+                                    {{ booking.student_email }}
+                                </small>
+                            </td>
+
+                            <td>{{ booking.student_email }}</td>
+
+                            <td>{{ booking.slot_date }}</td>
+
+                            <td>
+                                {{ booking.start_time }} – {{ booking.end_time }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ booking.status | title }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                {% if booking.evaluation_status == 'submitted' %}
+
+                                    <span class="badge bg-success">
+                                        Submitted
+                                    </span>
+
+                                {% elif booking.evaluation_status == 'published' %}
+
+                                    <span class="badge bg-info text-dark">
+                                        Published
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == 'booked' %}
+
+                                    <a href="{{ url_for(
+                                        'examiner.student_evaluation',
+                                        booking_id=booking.id
+                                    ) }}"
+                                       class="btn btn-sm btn-primary">
+                                        Evaluate
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="text-muted small">
+                                        No action available
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No students are booked for this examination yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

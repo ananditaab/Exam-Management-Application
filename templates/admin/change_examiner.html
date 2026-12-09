@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Change Examiner{% endblock %}
+
+{% block content %}
+<h2>Change Examiner</h2>
+
+<p>
+    Student: {{ booking["student_name"] }}<br>
+    Examination: {{ booking["examination_name"] }}
+</p>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">New Examiner</label>
+
+        <select name="new_examiner_id" class="form-select" required>
+            <option value="">Select examiner</option>
+
+            {% for examiner in available_examiners %}
+                <option value="{{ examiner['id'] }}">
+                    {{ examiner['name'] }} - {{ examiner['email'] }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Change Examiner</button>
+</form>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Evaluate Student{% endblock %}
+
+{% block content %}
+<h2>Evaluate Student</h2>
+
+<p>
+    Student: {{ booking["student_name"] }}<br>
+    Examination: {{ booking["examination_name"] }}<br>
+    Maximum Marks: {{ booking["maximum_marks"] }}
+</p>
+
+<form method="POST">
+    {% for criterion in criteria %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ criterion["criterion_name"] }}</h5>
+                <p>Maximum marks: {{ criterion["maximum_marks"] }}</p>
+
+                <input type="number"
+                       step="0.01"
+                       name="marks_{{ criterion['id'] }}"
+                       class="form-control"
+                       placeholder="Marks"
+                       required>
+
+                <input type="text"
+                       name="feedback_{{ criterion['id'] }}"
+                       class="form-control mt-2"
+                       placeholder="Feedback">
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="mb-3">
+        <label class="form-label">Overall Feedback</label>
+        <textarea name="overall_feedback" class="form-control"></textarea>
+    </div>
+
+    <button name="action" value="save" class="btn btn-secondary">Save Draft</button>
+    <button name="action" value="publish" class="btn btn-success">Publish</button>
+</form>
+{% endblock %}
